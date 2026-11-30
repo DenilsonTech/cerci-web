@@ -46,13 +46,21 @@ export default function Hero() {
           fullBleed ? "" : "md:mt-3.5 md:w-[95%] md:rounded-2xl"
         }`}
       >
-        <div
-          key={photos[photoIndex].src}
-          aria-hidden={false}
-          className="absolute inset-0 transition-opacity duration-1000 opacity-100"
-        >
-          <Backdrop photo={photos[photoIndex]} label={hero.image} priority={photoIndex === 0} />
-        </div>
+        {photos.map((photo, index) => (
+          <div
+            key={photo.src}
+            aria-hidden={index !== photoIndex}
+            className={`absolute inset-0 transition-opacity duration-[1800ms] ease-in-out ${
+              index === photoIndex ? "z-[1] opacity-100" : "z-0 opacity-0"
+            }`}
+          >
+            <Backdrop
+              photo={photo}
+              label={hero.image}
+              priority={index === 0}
+            />
+          </div>
+        ))}
 
         <div className="absolute inset-0 bg-gradient-to-b from-preto/55 via-preto/25 to-preto/50" />
 
