@@ -1,6 +1,5 @@
 import { servicesList } from "./services";
 import { eventGroups } from "./events";
-import { media } from "@/lib/media";
 
 /**
  * Home page content. Wrapping words in **double asterisks** makes them bold
@@ -53,16 +52,16 @@ export const hero = {
     "Educação e reabilitação de crianças e jovens com necessidades educativas especiais, em Maputo, desde 2002.",
   image: "Fotografia de abertura",
   photo: {
-    src: media("bannerp/IMG_9455.jpg"),
+    src: "/img/bannerp/IMG_9455.webp",
     alt: "Trabalho de grupo da CERCI em ambiente festivo e inclusivo.",
   } satisfies Photo,
   photos: [
     {
-      src: media("bannerp/IMG_9455.jpg"),
+      src: "/img/bannerp/IMG_9455.webp",
       alt: "Trabalho de grupo da CERCI em ambiente festivo e inclusivo.",
     },
     {
-      src: media("bannerp/IMG_9467.jpg"),
+      src: "/img/bannerp/IMG_9467.webp",
       alt: "Utentes e equipa da CERCI num momento de celebração e união.",
     },
     {

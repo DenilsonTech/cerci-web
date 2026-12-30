@@ -6,6 +6,7 @@ import Backdrop from "../ui/Backdrop";
 import { btn, headingDisplay } from "../ui/styles";
 
 const delay = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
+const photos = hero.photos?.length ? hero.photos : [hero.photo];
 
 function isFullBleed() {
   return window.innerWidth < 768 || window.scrollY <= 80;
@@ -15,17 +16,21 @@ export default function Hero() {
   const heroRef = useRef<HTMLElement>(null);
   const [fullBleed, setFullBleed] = useState(isFullBleed);
   const [photoIndex, setPhotoIndex] = useState(0);
-  const photos = hero.photos?.length ? hero.photos : [hero.photo];
 
   useEffect(() => {
     if (photos.length < 2) return;
+
+    photos.slice(1).forEach(({ src }) => {
+      const image = new window.Image();
+      image.src = src;
+    });
 
     const timer = window.setInterval(() => {
       setPhotoIndex((index) => (index + 1) % photos.length);
     }, 10_000);
 
     return () => window.clearInterval(timer);
-  }, [photos.length]);
+  }, []);
 
   useEffect(() => {
     const update = () => setFullBleed(isFullBleed());
@@ -42,7 +47,7 @@ export default function Hero() {
     <div id="topo">
       <header
         ref={heroRef}
-        className={`relative mx-auto flex min-h-screen w-full items-center overflow-hidden pt-24 transition-all duration-500 ease-in-out ${
+        className={`relative mx-auto flex min-h-screen w-full items-center overflow-hidden bg-linear-to-br from-verde-escuro to-preto pt-24 transition-all duration-500 ease-in-out ${
           fullBleed ? "" : "md:mt-3.5 md:w-[95%] md:rounded-2xl"
         }`}
       >
