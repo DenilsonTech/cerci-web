@@ -3,6 +3,54 @@ import { media, mediaFallback } from "@/lib/media";
 
 export type SportPhoto = Photo & { caption: string };
 
+export const sportMoments: SportPhoto[] = [
+  {
+    src: "/img/Desporto/maisdesporto/Imagem_1.jpg",
+    alt: "Atletas da CERCI com equipamento desportivo e bolas de basquetebol.",
+    caption: "Orgulho em representar a CERCI",
+  },
+  {
+    src: "/img/Desporto/maisdesporto/Imagem_2.jpg",
+    alt: "Utentes e treinador junto ao painel das actividades da CERCI.",
+    caption: "Desporto e comunidade",
+  },
+  {
+    src: "/img/Desporto/maisdesporto/Imagem_3.jpg",
+    alt: "Participantes reunidos num encontro de desporto inclusivo.",
+    caption: "Participação para todos",
+  },
+  {
+    src: "/img/Desporto/maisdesporto/Imagem_4.jpg",
+    alt: "Atletas sentados no tatami durante uma actividade desportiva.",
+    caption: "Aprender em conjunto",
+  },
+  {
+    src: "/img/Desporto/maisdesporto/Imagem_5.jpg",
+    alt: "Atletas a jogar basquetebol num campo ao ar livre.",
+    caption: "Movimento em equipa",
+  },
+  {
+    src: "/img/Desporto/maisdesporto/Imagem_6.jpg",
+    alt: "Atletas da CERCI junto à entrada do centro.",
+    caption: "Uma equipa que nos inspira",
+  },
+  {
+    src: "/img/Desporto/maisdesporto/Imagem_7.jpg",
+    alt: "Atletas da CERCI a celebrar com bolas de basquetebol.",
+    caption: "Conquistas partilhadas",
+  },
+  {
+    src: "/img/Desporto/maisdesporto/Imagem_8.jpg",
+    alt: "Atleta a passar uma bola durante uma actividade desportiva ao ar livre.",
+    caption: "Cada movimento conta",
+  },
+  {
+    src: "/img/Desporto/maisdesporto/Imagem_9.jpg",
+    alt: "Atletas da CERCI numa cerimónia de medalhas dos Special Olympics.",
+    caption: "Esforço reconhecido",
+  },
+];
+
 const judoPhotos = [
   "A.jpeg",
   "20230403_114649.jpg",

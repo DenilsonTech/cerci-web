@@ -1,26 +1,31 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import type { SportPhoto } from "../../data/sport";
-import Reveal from "../ui/Reveal";
 
 export default function SportGallery({ photos }: { photos: SportPhoto[] }) {
+  const galleryRef = useRef<HTMLUListElement>(null);
   const [fallbackImages, setFallbackImages] = useState<Record<string, boolean>>({});
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   return (
-    <ul className="mt-8 grid auto-rows-[150px] grid-cols-2 list-none gap-3 p-0 sm:auto-rows-[190px] sm:gap-4 lg:auto-rows-[205px] lg:grid-cols-4 lg:gap-5">
-      {photos.map((photo, index) => {
-        const layout = index === 0
-          ? "row-span-2 bg-verde-lima/15"
-          : index === 4 || index === 8
-            ? "lg:col-span-2"
-            : "";
-
+    <div className="relative mt-7">
+      <button
+        type="button"
+        aria-label="Ver fotografias anteriores"
+        onClick={() => galleryRef.current?.scrollBy({ left: -240, behavior: "smooth" })}
+        className="absolute top-1/2 left-0 z-10 grid h-10 w-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-verde-escuro text-branco shadow-md transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-verde-escuro"
+      >
+        <FiChevronLeft size={22} />
+      </button>
+      <ul
+        ref={galleryRef}
+        className="flex snap-x snap-mandatory list-none gap-3 overflow-x-auto scroll-smooth px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-4"
+      >
+      {photos.map((photo) => {
         return (
-          <Reveal
-            as="li"
+          <li
             key={photo.src}
-            delay={Math.min(index, 5) * 0.05}
-            className={`group relative isolate overflow-hidden rounded-2xl bg-verde-escuro shadow-md shadow-verde-escuro/10 ${layout}`}
+            className="group relative isolate aspect-[1.4] w-[72vw] max-w-[220px] shrink-0 snap-start overflow-hidden rounded-2xl bg-verde-vivo/20 shadow-sm shadow-verde-escuro/10 sm:w-[30vw] md:w-[calc((100%-64px)/5)] md:max-w-none"
           >
             <img
               src={fallbackImages[photo.src] && photo.fallbackSrc ? photo.fallbackSrc : photo.src}
@@ -35,21 +40,20 @@ export default function SportGallery({ photos }: { photos: SportPhoto[] }) {
               }}
               style={{ objectPosition: photo.focus }}
               hidden={failedImages[photo.src]}
-              className={`absolute inset-0 h-full w-full transition-transform duration-700 ease-[cubic-bezier(.22,.7,.25,1)] group-hover:scale-105 ${
-                index === 0 ? "object-contain" : "object-cover"
-              }`}
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(.22,.7,.25,1)] group-hover:scale-105"
             />
-            <span aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-verde-escuro/90 via-verde-escuro/15 to-transparent opacity-90 transition-opacity duration-300 group-hover:opacity-100" />
-            <span className="absolute top-3 left-3 grid h-8 min-w-8 place-items-center rounded-full bg-verde-vivo px-2 text-xs font-extrabold text-verde-escuro sm:top-4 sm:left-4">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <span className="absolute right-4 bottom-4 left-4 text-branco sm:right-5 sm:bottom-5 sm:left-5">
-              <span className="block text-[.65rem] font-bold tracking-[.15em] text-verde-vivo uppercase">CERCI · Desporto</span>
-              <span className="mt-1 block text-sm leading-snug font-extrabold sm:text-base">{photo.caption}</span>
-            </span>
-          </Reveal>
+          </li>
         );
       })}
-    </ul>
+      </ul>
+      <button
+        type="button"
+        aria-label="Ver mais fotografias"
+        onClick={() => galleryRef.current?.scrollBy({ left: 240, behavior: "smooth" })}
+        className="absolute top-1/2 right-0 z-10 grid h-10 w-10 translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-verde-escuro text-branco shadow-md transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-verde-escuro"
+      >
+        <FiChevronRight size={22} />
+      </button>
+    </div>
   );
 }
